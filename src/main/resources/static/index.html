@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <title>Chat Dashboard</title>
+    <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+<noscript>
+    <h2>Désolé ! Votre navigateur ne supporte pas le JavaScript.</h2>
+</noscript>
+
+<div id="username-page">
+    <div class="username-page-container">
+        <p id="auth-status" style="display: none; font-weight: bold; padding: 10px; border-radius: 4px;"></p>
+
+        <form id="usernameForm" name="usernameForm">
+            <h1 class="title">Connexion au Chatroom</h1>
+            <div class="form-group">
+                <input type="text" id="name" placeholder="Username" autocomplete="off" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <input type="password" id="pwd" placeholder="Password" autocomplete="off" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <button type="submit" class="primary">Start Chatting</button>
+            </div>
+            <p>Pas de compte ? <a href="#" id="linkToRegister">S'inscrire</a></p>
+        </form>
+
+        <form id="registerForm" name="registerForm" style="display: none;">
+            <h1 class="title">Créer un compte</h1>
+            <div class="form-group">
+                <input type="text" id="reg-name" placeholder="Choisissez un Username" autocomplete="off" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <input type="password" id="reg-pwd" placeholder="Choisissez un Password" autocomplete="off" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <button type="submit" class="primary">Créer mon compte</button>
+            </div>
+            <p style="margin-top: 15px; text-align: center;">
+                Déjà inscrit ? <a href="#" id="linkToLogin">Se connecter</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+<div id="chat-page" class="hidden">
+    <header class="top-bar">
+        <div class="logo-area">
+            <strong>Chat</strong>
+        </div>
+        <div class="search-area">
+            <input type="text" placeholder="Search..." />
+        </div>
+        <div class="top-bar-actions">
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <div class="chat-container card">
+            <div class="chat-header">
+                <div class="user-info-header">
+                    <div>
+                        <h2 id="active-room-title">Room Générale</h2>
+                    </div>
+                </div>
+            </div>
+
+            <ul id="messageArea"></ul>
+
+            <form id="messageForm" name="messageForm">
+                <div class="input-group">
+                    <label for="file-upload" class="file-label" style="cursor: pointer; padding: 0 4px; color: #9ca3af; font-size: 18px; display: flex; align-items: center; user-select: none;">📎</label>
+                    <input type="file" id="file-upload" onchange="uploadFile(this)" style="display: none;" />
+
+                    <input type="text" id="message" placeholder="Send Message" autocomplete="off" required />
+                    <button type="submit" class="secondary">Send</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.1.4/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
